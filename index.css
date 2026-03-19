@@ -49,7 +49,7 @@ nav .logo {
   font-family: "Outfit", sans-serif;
   font-weight: 800;
   font-size: 1.3rem;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  background: linear-gradient(135deg, var(--accent), var(--dark));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -167,6 +167,8 @@ section {
 canvas#particles {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
 }
 .hero-content {
@@ -229,8 +231,8 @@ h1.hero-name {
 .hero-name span {
   background: linear-gradient(
     135deg,
-    var(--accent) 0%,
-    var(--accent2) 100%
+    var(--accent)50%,
+    var(--dark) 100%
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -443,7 +445,7 @@ h1.hero-name {
 
 /* ABOUT */
 #about {
-  background: var(--off);
+  background: var(--white);
 }
 .about-grid {
   display: grid;
@@ -538,7 +540,7 @@ h2.section-title {
 
 /* SKILLS */
 #skills {
-  background: var(--white);
+  background: var(--off);
 }
 .skills-intro {
   text-align: center;
@@ -1137,12 +1139,15 @@ footer span {
 }
 .mobile-menu a {
   font-family: "Outfit", sans-serif;
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
   color: var(--dark);
 }
 .mobile-menu a:hover {
+  color: var(--accent);
+}
+.mobile-menu a.active {
   color: var(--accent);
 }
 .close-menu {
@@ -1216,4 +1221,16 @@ footer span {
   .about-card-grid {
     grid-template-columns: 1fr;
   }
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #555;
+  padding: 8px 12px;
+  transition: 0.3s;
+}
+
+nav ul li a.active {
+  color: var(--accent);
+  
 }

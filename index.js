@@ -7,12 +7,13 @@
     particles = [],
     mouse = { x: -9999, y: -9999 };
 
-  function resize() {
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = document.getElementById('hero').offsetHeight;
+    }
   resize();
-  window.addEventListener("resize", resize);
+  window.addEventListener('load', resize);              
+window.addEventListener('resize', () => { resize(); init(); }); 
 
   canvas.addEventListener("mousemove", (e) => {
     const r = canvas.getBoundingClientRect();
@@ -24,7 +25,7 @@
     mouse.y = -9999;
   });
 
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 120; i++) {
     particles.push({
       x: Math.random() * 9999,
       y: Math.random() * 9999,
@@ -74,11 +75,11 @@
         const dx = particles[i].x - particles[j].x;
         const dy = particles[i].y - particles[j].y;
         const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 120) {
+        if (d < 160) {
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(91,75,219,${0.12 * (1 - d / 120)})`;
+          ctx.strokeStyle = `rgba(91,75,219,${0.12 * (1 - d / 160)})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }
@@ -230,4 +231,28 @@ form.addEventListener('submit', async (e) => {
   } finally {
     sendText.textContent = originalText;
   }
+});
+
+const navLinks = document.querySelectorAll('#navbar ul li a');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', function () {
+    // remove active from all
+    navLinks.forEach(item => item.classList.remove('active'));
+
+    // add active to clicked
+    this.classList.add('active');
+  });
+});
+
+const mobLinks = document.querySelectorAll('#mobileMenu a');
+
+mobLinks.forEach(link => {
+  link.addEventListener('click', function () {
+    // remove active from all
+    mobLinks.forEach(item => item.classList.remove('active'));
+
+    // add active to clicked
+    this.classList.add('active');
+  });
 });
