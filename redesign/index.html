@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mithun — Flutter Developer</title>
+  <meta name="description" content="Mithun, Flutter developer with 2+ years building production iOS & Android apps: healthcare EMR, multi-church CMS and multi-branch finance." />
+  <meta property="og:title" content="Mithun — Flutter Developer" />
+  <meta property="og:image" content="assets/me/mithun.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- BOOT SEQUENCE -->
+  <div id="boot" aria-hidden="true">
+    <pre class="mono" id="bootLog"></pre>
+    <div class="boot-bar"><span id="bootFill"></span></div>
+    <button class="boot-skip mono" id="bootSkip">skip ↵</button>
+  </div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#hero" class="logo mono">&lt;mithun<span>/</span>dev&gt;</a>
+    <nav class="pill-nav" id="pillNav">
+      <i class="pill-ind" id="pillInd"></i>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="kbd-btn mono" id="cmdBtn" title="Command palette">⌘K</button>
+      <a class="icon-btn" href="https://github.com/mithun205" target="_blank" rel="noopener" title="GitHub" data-magnetic>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.12 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/mithunsiva" target="_blank" rel="noopener" title="LinkedIn" data-magnetic>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="#" data-resume data-magnetic>↓ Resume</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a class="mono small" href="#" data-resume>↓ Resume</a>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hud hud-tl mono"><span class="pulse"></span> STATUS: OPEN TO FLUTTER ROLES &amp; FREELANCE</div>
+      <div class="hud hud-tr mono" id="clock">IST --:--:--</div>
+      <div class="hero-inner">
+        <p class="eyebrow mono reveal">// Flutter developer · 2+ years · iOS &amp; Android</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="split">Mithun</span></span>
+          <span class="line"><span class="split outline">ships apps</span></span>
+          <span class="line"><span class="split">that <em>feel alive.</em></span></span>
+        </h1>
+        <p class="hero-sub reveal">
+          I build cross-platform Flutter apps from architecture to store release: a hospital EMR,
+          a multi-church platform and a multi-branch cash book, all running in production.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#work" class="btn btn-primary" data-magnetic>Try the apps <span>→</span></a>
+          <a href="#contact" class="btn btn-ghost" data-magnetic>Let's talk</a>
+        </div>
+      </div>
+      <div class="hud hud-bl mono">INDIA · IST UTC+5:30</div>
+      <a href="#about" class="scroll-hint mono"><span></span>scroll</a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="id-card reveal" id="idCard">
+          <div class="id-photo">
+            <img src="assets/me/mithun.jpeg" alt="Portrait of Mithun" />
+            <i class="scan"></i>
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          </div>
+          <div class="id-meta mono">
+            <div><span>NAME</span>Mithun</div>
+            <div><span>ROLE</span>Flutter Developer</div>
+            <div><span>BASE</span>India</div>
+            <div><span>STATUS</span><b class="ok">● Available</b></div>
+          </div>
+          <div class="id-foot mono"><span>ID · MTH-FL-2025</span><span class="barcode"></span></div>
+        </div>
+        <div>
+          <p class="eyebrow mono reveal">01 — About</p>
+          <h2 class="h2 reveal">I own apps <em>end to end</em>, from first commit to store release.</h2>
+          <p class="lead reveal">
+            I'm a Flutter developer at Gegosoft Technologies with 2+ years building cross-platform apps.
+            My strengths are MVVM and clean architecture, REST APIs, Firebase and secure JWT auth, and
+            I've built payment integrations too. I like small teams that move fast and care about quality.
+          </p>
+          <div class="spec-grid">
+            <div class="spec reveal" data-tilt><span class="mono">experience</span><strong><b data-count="2">0</b>+ yrs</strong><small>Flutter in production</small></div>
+            <div class="spec reveal" data-tilt><span class="mono">apps_shipped</span><strong data-count="3">0</strong><small>healthcare · church · finance</small></div>
+            <div class="spec reveal" data-tilt><span class="mono">platforms</span><strong>iOS + Android</strong><small>Play Store &amp; App Store releases</small></div>
+            <div class="spec reveal" data-tilt><span class="mono">architecture</span><strong>MVVM</strong><small>clean layers · Provider</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / APP LAB -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="work-head">
+          <div>
+            <p class="eyebrow mono reveal">02 — App Lab</p>
+            <h2 class="h2 reveal">Don't just read about them. <em>Try them.</em></h2>
+          </div>
+          <div class="lab-nav reveal">
+            <span class="mono counter" id="labCounter">01 / 03</span>
+            <button class="round-btn" id="labPrev" aria-label="Previous project" data-magnetic>←</button>
+            <button class="round-btn" id="labNext" aria-label="Next project" data-magnetic>→</button>
+          </div>
+        </div>
+
+        <div class="lab-tabs reveal" id="labTabs" role="tablist"></div>
+
+        <div class="lab-stage" id="labStage">
+          <div class="lab-info" id="labInfo"></div>
+          <div class="lab-device">
+            <div class="device-glow"></div>
+            <div class="phone" id="phone">
+              <div class="phone-screen" id="phoneScreen"></div>
+              <div class="phone-sheen"></div>
+              <div class="progress" id="progress"><i></i></div>
+            </div>
+            <div class="device-shadow"></div>
+            <p class="mono screen-label" id="screenLabel"></p>
+            <div class="screen-dots" id="screenDots"></div>
+            <div class="device-actions">
+              <button class="chip mono" id="themeBtn" hidden>☾ Dark mode</button>
+              <button class="chip mono" id="playBtn" hidden>▶ Demo video</button>
+              <span class="mono hint" id="tapHint">tap or swipe the screen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" class="section">
+      <div class="container stack-grid">
+        <div>
+          <p class="eyebrow mono reveal">03 — Stack</p>
+          <h2 class="h2 reveal">My toolkit, <em>in orbit.</em></h2>
+          <p class="lead reveal">Drag the sphere. These are the tools I use to take an app from a Figma frame to a store release.</p>
+          <div class="stack-list reveal">
+            <div><span class="mono">languages</span>Dart · SQL</div>
+            <div><span class="mono">architecture</span>Flutter · MVVM · Clean Architecture · Provider</div>
+            <div><span class="mono">data</span>REST APIs · JWT Auth · Firebase (Auth, Firestore, Push) · SQFlite</div>
+            <div><span class="mono">features</span>Payments · OCR · AI integrations · QR · PDF</div>
+            <div><span class="mono">quality</span>Widget testing · Git · CI/CD</div>
+            <div><span class="mono">ship</span>Figma · FlutterFlow · Play Store · App Store</div>
+          </div>
+        </div>
+        <div class="sphere-wrap reveal"><div class="tag-sphere" id="tagSphere"></div></div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="section">
+      <div class="container">
+        <p class="eyebrow mono reveal">04 — Journey</p>
+        <div class="journey-head">
+          <h2 class="h2 reveal">Two years of shipping. <em>Next stop: your team.</em></h2>
+          <p class="lead small reveal">Click a bar on the timeline to see the details.</p>
+        </div>
+        <div class="gantt reveal" id="gantt">
+          <div class="gantt-grid" id="ganttGrid"></div>
+          <div class="gantt-bars" id="ganttBars"></div>
+        </div>
+        <div class="journey-detail" id="journeyDetail"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow mono reveal">05 — Contact</p>
+          <h2 class="h2 big reveal">Have an app <em>in mind?</em></h2>
+          <p class="lead reveal">Pick a reason in the chat and I'll take it from there. Or skip the chat and email me.</p>
+          <a class="mail reveal" href="mailto:mithunmsk22@gmail.com" data-magnetic>mithunmsk22@gmail.com ↗</a>
+        </div>
+        <div class="chat reveal" id="chat">
+          <div class="chat-head">
+            <img src="assets/me/mithun.jpeg" alt="" />
+            <div><b>Mithun</b><span class="mono"><i class="pulse"></i> usually replies within a day</span></div>
+            <button class="chip mono" id="chatRestart">restart</button>
+          </div>
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <div class="chat-foot" id="chatFoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-grid">
+      <div>
+        <a href="#hero" class="logo mono">&lt;mithun<span>/</span>dev&gt;</a>
+        <p>Flutter developer building calm, fast mobile apps.</p>
+      </div>
+      <div><h4 class="mono">Navigate</h4><a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a></div>
+      <div><h4 class="mono">Elsewhere</h4><a href="https://github.com/mithun205" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mithunsiva" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mithunmsk22@gmail.com">Email</a></div>
+      <div><h4 class="mono">Shortcut</h4><button class="kbd mono" id="cmdBtn2"><kbd>Ctrl</kbd><kbd>K</kbd></button></div>
+    </div>
+    <p class="mono copy">© 2026 Mithun · Built by hand</p>
+  </footer>
+
+  <!-- COMMAND PALETTE -->
+  <div class="cmd" id="cmd" hidden>
+    <div class="cmd-box" role="dialog" aria-label="Command palette">
+      <input id="cmdInput" class="mono" placeholder="Type a command or search…" autocomplete="off" />
+      <ul id="cmdList"></ul>
+      <p class="mono cmd-hint">↑↓ to move · ↵ to select · esc to close</p>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="gl.js"></script>
+</body>
+</html>
