@@ -1,1631 +1,244 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Flutter Developer Portfolio</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="index.css">
-  </head>
-  <body>
-    <!-- NAV -->
-    <nav id="navbar">
-      <div class="logo">⟨Flutter Dev⟩</div>
-      <ul>
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#resume">Resume</a></li>
-        <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-      </ul>
-      <div class="hamburger" id="hamburger">
-        <span></span><span></span><span></span>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mithun — Flutter Developer</title>
+  <meta name="description" content="Mithun, Flutter developer with 2+ years building production iOS & Android apps: healthcare EMR, multi-church CMS and multi-branch finance." />
+  <meta property="og:title" content="Mithun — Flutter Developer" />
+  <meta property="og:image" content="assets/me/mithun.jpeg" />
+  <!-- <link rel="icon" type="image/jpeg" href="assets/me/mithun.jpeg" />
+  <link rel="apple-touch-icon" href="assets/me/mithun.jpeg" /> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- BOOT SEQUENCE -->
+  <div id="boot" aria-hidden="true">
+    <pre class="mono" id="bootLog"></pre>
+    <div class="boot-bar"><span id="bootFill"></span></div>
+    <button class="boot-skip mono" id="bootSkip">skip ↵</button>
+  </div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#hero" class="logo mono">&lt;mithun<span>/</span>dev&gt;</a>
+    <nav class="pill-nav" id="pillNav">
+      <i class="pill-ind" id="pillInd"></i>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
     </nav>
-
-    <!-- MOBILE MENU -->
-    <div class="mobile-menu" id="mobileMenu">
-      <button class="close-menu" id="closeMenu">✕</button>
-      <a href="#hero" onclick="closeMobile()">Home</a>
-      <a href="#about" onclick="closeMobile()">About</a>
-      <a href="#skills" onclick="closeMobile()">Skills</a>
-      <a href="#experience" onclick="closeMobile()">Experience</a>
-      <a href="#projects" onclick="closeMobile()">Projects</a>
-      <a href="#education" onclick="closeMobile()">Education</a>
-      <a href="#resume" onclick="closeMobile()">Resume</a>
-      <a href="#contact" onclick="closeMobile()">Hire Me</a>
+    <div class="nav-right">
+      <button class="kbd-btn mono" id="cmdBtn" title="Command palette">⌘K</button>
+      <a class="icon-btn" href="https://github.com/mithun205" target="_blank" rel="noopener" title="GitHub" data-magnetic>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.12 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/mithunsiva" target="_blank" rel="noopener" title="LinkedIn" data-magnetic>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="#" data-resume data-magnetic>↓ Resume</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
     </div>
+  </header>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a class="mono small" href="#" data-resume>↓ Resume</a>
+  </div>
 
+  <main>
     <!-- HERO -->
     <section id="hero">
-      <div class="hero-bg">
-        <div class="blob blob1"></div>
-        <div class="blob blob2"></div>
-        <div class="blob blob3"></div>
-        <canvas id="particles"></canvas>
-      </div>
-      <div class="hero-content">
-        <div class="hero-text">
-          <div class="hero-tag">Available for work</div>
-          <h1 class="hero-name">I'm, Mithun</h1>
-          <h1 class="hero-name">
-            <span>Flutter</span><br /><span>App Developer</span>
-          </h1>
-          <p class="hero-role">
-            Crafting beautiful mobile experiences for iOS & Android
-          </p>
-          <p class="hero-desc">
-            I build high-performance, pixel-perfect Flutter apps with clean
-            architecture, smooth animations, and seamless user experiences —
-            from concept to App Store.
-          </p>
-
-          <div class="hero-btns">
-            <a href="#resume" class="btn-primary">Resume →</a>
-            <a href="#projects" class="btn-outline"
-              >View Projects
-              <div class="icon">📱</div></a
-            >
-            <!-- <a href="#contact" class="btn-outline">Let's Talk 💬</a> -->
-          </div>
-          <!-- <div class="stats-row">
-        <div class="stat"><div class="stat-num" data-count="3">0</div><div class="stat-label">Projects</div></div>
-        <div class="stat"><div class="stat-num" data-count="15">0</div><div class="stat-label">Skills</div></div>
-        <div class="stat"><div class="stat-num" data-count="2">0</div><div class="stat-label">Platforms</div></div>
-      </div> -->
-        </div>
-        <div class="hero-visual">
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="phone-app-icon">
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M13 28.5L24 17.5H46L28.5 35L46 52.5H24L13 41.5"
-                    fill="rgba(255,255,255,0.25)"
-                    transform="translate(0,-14) scale(0.9)"
-                  />
-                  <path
-                    d="M13 14.5L35 14.5L13 36.5L2 25.5Z"
-                    fill="rgba(255,255,255,0.9)"
-                    transform="translate(3,-5) scale(0.82)"
-                  />
-                  <path
-                    d="M13 28L35 28L24 39L13 28Z"
-                    fill="rgba(255,255,255,0.5)"
-                    transform="translate(3,-5) scale(0.82)"
-                  />
-                  <path
-                    d="M13 28L35 28L24.5 39.5"
-                    stroke="rgba(255,255,255,0.3)"
-                    stroke-width="0.5"
-                    transform="translate(3,-5) scale(0.82)"
-                  />
-                </svg>
-              </div>
-              <div class="phone-text">Flutter App</div>
-              <div class="phone-bar"></div>
-              <div class="phone-bar" style="width: 40%; opacity: 0.6"></div>
-            </div>
-          </div>
-          <div class="orbit-icon oi1">🎯</div>
-          <div class="orbit-icon oi2">⚡</div>
-          <div class="orbit-icon oi3">🔥</div>
+      <div class="hud hud-tl mono"><span class="pulse"></span> STATUS: OPEN TO FLUTTER ROLES &amp; FREELANCE</div>
+      <div class="hud hud-tr mono" id="clock">IST --:--:--</div>
+      <div class="hero-inner">
+        <p class="eyebrow mono reveal">// Flutter developer · 2+ years · iOS &amp; Android</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="split">Mithun</span></span>
+          <span class="line"><span class="split outline">ships apps</span></span>
+          <span class="line"><span class="split">that <em>feel alive.</em></span></span>
+        </h1>
+        <p class="hero-sub reveal">
+          I build cross-platform Flutter apps from architecture to store release: a hospital EMR,
+          a multi-church platform and a multi-branch cash book, all running in production.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#work" class="btn btn-primary" data-magnetic>Try the apps <span>→</span></a>
+          <a href="#contact" class="btn btn-ghost" data-magnetic>Let's talk</a>
         </div>
       </div>
+      <div class="hud hud-bl mono">INDIA · IST UTC+5:30</div>
+      <a href="#about" class="scroll-hint mono"><span></span>scroll</a>
     </section>
 
     <!-- ABOUT -->
-    <section id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="reveal-left">
-            <div class="section-label">About Me</div>
-            <h2 class="section-title">Building apps<br />that people love</h2>
-            <p class="about-text">
-              I'm a passionate Flutter developer specializing in crafting
-              high-quality mobile applications for both iOS and Android. With
-              expertise in clean architecture (MVVM), state management, and
-              Firebase integration, I deliver apps that are not just functional
-              — they're delightful to use.
-            </p>
-            <p class="about-text">
-              From healthcare platforms to e-commerce and real-time chat, I
-              bring ideas to life with Dart, Flutter, and modern mobile
-              development practices.
-            </p>
-            <div class="about-pills">
-              <div class="pill">Flutter & Dart</div>
-              <div class="pill">iOS & Android</div>
-              <div class="pill">REST APIs</div>
-              <div class="pill">MVVM</div>
-              <div class="pill">Provider</div>
-              <div class="pill">Firebase</div>
-              <div class="pill">UI/UX Enthusiast</div>
-            </div>
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="id-card reveal" id="idCard">
+          <div class="id-photo">
+            <img src="assets/me/mithun.jpeg" alt="Portrait of Mithun" />
+            <i class="scan"></i>
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
           </div>
-          <div class="reveal-right">
-            <div class="about-card-grid">
-              <div class="about-card">
-                <div class="icon">📱</div>
-                <h4>Mobile First</h4>
-                <p>iOS & Android from a single codebase</p>
-              </div>
-              <div class="about-card">
-                <div class="icon">🏗️</div>
-                <h4>Clean Architecture</h4>
-                <p>MVVM & Provider state management</p>
-              </div>
-              <div class="about-card">
-                <div class="icon">🔥</div>
-                <h4>Firebase</h4>
-                <p>Auth, Firestore, Storage & Cloud Functions</p>
-              </div>
-              <div class="about-card">
-                <div class="icon">🤖</div>
-                <h4>AI Integration</h4>
-                <p>Smart features powered by AI APIs</p>
-              </div>
+          <div class="id-meta mono">
+            <div><span>NAME</span>Mithun</div>
+            <div><span>ROLE</span>Flutter Developer</div>
+            <div><span>BASE</span>India</div>
+            <div><span>STATUS</span><b class="ok">● Available</b></div>
+          </div>
+          <div class="id-foot mono"><span>ID · MTH-FL-2025</span><span class="barcode"></span></div>
+        </div>
+        <div>
+          <p class="eyebrow mono reveal">01 — About</p>
+          <h2 class="h2 reveal">I own apps <em>end to end</em>, from first commit to store release.</h2>
+          <p class="lead reveal">
+            I'm a Flutter developer at Gegosoft Technologies with 2+ years building cross-platform apps.
+            My strengths are MVVM and clean architecture, REST APIs, Firebase and secure JWT auth, and
+            I've built payment integrations too. I like small teams that move fast and care about quality.
+          </p>
+          <div class="spec-grid">
+            <div class="spec reveal" data-tilt><span class="mono">experience</span><strong><b data-count="2">0</b>+ yrs</strong><small>Flutter in production</small></div>
+            <div class="spec reveal" data-tilt><span class="mono">apps_shipped</span><strong data-count="3">0</strong><small>healthcare · church · finance</small></div>
+            <div class="spec reveal" data-tilt><span class="mono">platforms</span><strong>iOS + Android</strong><small>Play Store &amp; App Store releases</small></div>
+            <div class="spec reveal" data-tilt><span class="mono">architecture</span><strong>MVVM</strong><small>clean layers · Provider</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / APP LAB -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="work-head">
+          <div>
+            <p class="eyebrow mono reveal">02 — App Lab</p>
+            <h2 class="h2 reveal">Don't just read about them. <em>Try them.</em></h2>
+          </div>
+          <div class="lab-nav reveal">
+            <span class="mono counter" id="labCounter">01 / 03</span>
+            <button class="round-btn" id="labPrev" aria-label="Previous project" data-magnetic>←</button>
+            <button class="round-btn" id="labNext" aria-label="Next project" data-magnetic>→</button>
+          </div>
+        </div>
+
+        <div class="lab-tabs reveal" id="labTabs" role="tablist"></div>
+
+        <div class="lab-stage" id="labStage">
+          <div class="lab-info" id="labInfo"></div>
+          <div class="lab-device">
+            <div class="device-glow"></div>
+            <div class="phone" id="phone">
+              <div class="phone-screen" id="phoneScreen"></div>
+              <div class="phone-sheen"></div>
+              <div class="progress" id="progress"><i></i></div>
+            </div>
+            <div class="device-shadow"></div>
+            <p class="mono screen-label" id="screenLabel"></p>
+            <div class="screen-dots" id="screenDots"></div>
+            <div class="device-actions">
+              <button class="chip mono" id="themeBtn" hidden>☾ Dark mode</button>
+              <button class="chip mono" id="playBtn" hidden>▶ Demo video</button>
+              <span class="mono hint" id="tapHint">tap or swipe the screen</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="container">
-        <div class="skills-intro reveal">
-          <div class="section-label" style="justify-content: center">
-            My Skills
-          </div>
-          <h2 class="section-title" style="text-align: center">
-            Tech Stack &amp; Expertise
-          </h2>
-          <p style="color: var(--mid); font-size: 0.93rem; line-height: 1.8">
-            From UI crafting to backend integration — these are the tools I use
-            to build exceptional apps.
-          </p>
-        </div>
-        <div class="skills-triangle" id="skillsGrid">
-          <!-- Row 1: 3 -->
-          <div class="skills-row">
-            <div class="skill-card reveal">
-              <div class="skill-icon">
-                <!-- Flutter -->
-                <svg width="800px" height="800px" viewBox="-30.5 0 317 317" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
-                  <defs>
-                      <linearGradient x1="3.9517088%" y1="26.9930287%" x2="75.8970734%" y2="52.9192657%" id="linearGradient-1">
-                          <stop stop-color="#000000" offset="0%">
-              
-              </stop>
-                          <stop stop-color="#000000" stop-opacity="0" offset="100%">
-              
-              </stop>
-                      </linearGradient>
-                  </defs>
-                  <g>
-                      <polygon fill="#47C5FB" points="157.665785 0.000549356223 0.000549356223 157.665785 48.8009614 206.466197 255.267708 0.000549356223">
-              
-              </polygon>
-                      <polygon fill="#47C5FB" points="156.567183 145.396793 72.1487107 229.815265 121.132608 279.530905 169.842925 230.820587 255.267818 145.396793">
-              
-              </polygon>
-                      <polygon fill="#00569E" points="121.133047 279.531124 158.214592 316.61267 255.267159 316.61267 169.842266 230.820807">
-              
-              </polygon>
-                      <polygon fill="#00B5F8" points="71.5995742 230.364072 120.401085 181.562561 169.842046 230.821136 121.132827 279.531454">
-              
-              </polygon>
-                      <polygon fill-opacity="0.8" fill="url(#linearGradient-1)" points="121.132827 279.531454 161.692896 266.072227 165.721875 234.941308">
-              
-              </polygon>
-                  </g>
-              </svg>
-              </div>
-              <div class="skill-name">Flutter</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.05s">
-              <div class="skill-icon">
-                <!-- Dart -->
-                <svg width="800px" height="800px" viewBox="0 0 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
-                  <g>
-                    <path d="M70.534,69.696 L53.988,53.15 L54.058,172.75 L54.256,178.34 C54.338,180.97 54.826,183.938 55.64,187.014 L186.744,233.244 L219.516,218.724 L219.528,218.684 L70.534,69.696" fill="#00D2B8">
-                
-                </path>
-                    <path d="M55.64,187.014 L55.648,187.022 C55.64,186.968 55.612,186.908 55.612,186.852 C55.612,186.908 55.62,186.96 55.64,187.014 L55.64,187.014 Z M219.516,218.724 L186.744,233.244 L55.648,187.022 C58.152,196.63 63.696,207.43 69.662,213.336 L112.446,255.876 L207.576,256 L219.528,218.684 L219.516,218.724 L219.516,218.724 Z" fill="#55DDCA">
-                
-                </path>
-                    <path d="M3.034,130.116 C-1.202,134.638 0.902,143.966 7.722,150.838 L37.14,180.5 L55.64,187.014 C54.826,183.938 54.338,180.97 54.256,178.34 L54.058,172.75 L53.988,53.15 L3.034,130.116 Z" fill="#0081C6">
-                
-                </path>
-                    <path d="M187.82,54.686 C184.744,53.9 181.794,53.414 179.12,53.33 L173.212,53.126 L53.988,53.142 L219.544,218.684 L219.558,218.684 L234.098,185.88 L187.82,54.686" fill="#0079B3">
-                
-                </path>
-                    <path d="M187.67,54.654 C187.734,54.668 187.784,54.686 187.826,54.692 L187.82,54.686 C187.784,54.668 187.734,54.668 187.67,54.654 L187.67,54.654 Z M214.118,68.732 C208.11,62.674 197.452,57.168 187.826,54.692 L234.098,185.88 L219.558,218.684 L219.544,218.684 L255.076,207.336 L255.152,109.92 L214.118,68.732 L214.118,68.732 Z" fill="#00A4E4">
-                
-                </path>
-                    <path d="M181.338,36.298 L151.684,6.862 C144.826,0.068 135.494,-2.046 130.984,2.178 L53.988,53.142 L173.212,53.126 L179.12,53.33 C181.794,53.414 184.744,53.9 187.82,54.686 L181.338,36.298 L181.338,36.298 Z" fill="#00D2B8">
-                
-                </path>
-                  </g>
-                </svg>
-              </div>
-              <div class="skill-name">Dart</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.1s">
-              <div class="skill-icon">
-                <!-- REST API / Globe -->
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <circle
-                    cx="24"
-                    cy="24"
-                    r="16"
-                    stroke="#2196F3"
-                    stroke-width="2.5"
-                    fill="none"
-                  />
-                  <ellipse
-                    cx="24"
-                    cy="24"
-                    rx="7"
-                    ry="16"
-                    stroke="#2196F3"
-                    stroke-width="2"
-                    fill="none"
-                  />
-                  <line
-                    x1="8"
-                    y1="24"
-                    x2="40"
-                    y2="24"
-                    stroke="#2196F3"
-                    stroke-width="2"
-                  />
-                  <line
-                    x1="10"
-                    y1="17"
-                    x2="38"
-                    y2="17"
-                    stroke="#2196F3"
-                    stroke-width="1.5"
-                  />
-                  <line
-                    x1="10"
-                    y1="31"
-                    x2="38"
-                    y2="31"
-                    stroke="#2196F3"
-                    stroke-width="1.5"
-                  />
-                </svg>
-              </div>
-              <div class="skill-name">REST API</div>
-            </div>
-          </div>
-          <!-- Row 2: 4 -->
-          <div class="skills-row">
-            <div class="skill-card reveal" style="transition-delay: 0.05s">
-              <div class="skill-icon">
-                <!-- iOS Apple -->
-                <svg width="800px" height="800px" viewBox="-1.5 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    
-                  <title>apple [#173]</title>
-                  <desc>Created with Sketch.</desc>
-                  <defs>
-              
-              </defs>
-                  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                      <g id="Dribbble-Light-Preview" transform="translate(-102.000000, -7439.000000)" fill="#000000">
-                          <g id="icons" transform="translate(56.000000, 160.000000)">
-                              <path d="M57.5708873,7282.19296 C58.2999598,7281.34797 58.7914012,7280.17098 58.6569121,7279 C57.6062792,7279.04 56.3352055,7279.67099 55.5818643,7280.51498 C54.905374,7281.26397 54.3148354,7282.46095 54.4735932,7283.60894 C55.6455696,7283.69593 56.8418148,7283.03894 57.5708873,7282.19296 M60.1989864,7289.62485 C60.2283111,7292.65181 62.9696641,7293.65879 63,7293.67179 C62.9777537,7293.74279 62.562152,7295.10677 61.5560117,7296.51675 C60.6853718,7297.73474 59.7823735,7298.94772 58.3596204,7298.97372 C56.9621472,7298.99872 56.5121648,7298.17973 54.9134635,7298.17973 C53.3157735,7298.17973 52.8162425,7298.94772 51.4935978,7298.99872 C50.1203933,7299.04772 49.0738052,7297.68074 48.197098,7296.46676 C46.4032359,7293.98379 45.0330649,7289.44985 46.8734421,7286.3899 C47.7875635,7284.87092 49.4206455,7283.90793 51.1942837,7283.88393 C52.5422083,7283.85893 53.8153044,7284.75292 54.6394294,7284.75292 C55.4635543,7284.75292 57.0106846,7283.67793 58.6366882,7283.83593 C59.3172232,7283.86293 61.2283842,7284.09893 62.4549652,7285.8199 C62.355868,7285.8789 60.1747177,7287.09489 60.1989864,7289.62485" id="apple-[#173]">
-              
-              </path>
-                          </g>
-                      </g>
-                  </g>
-              </svg>
-              </div>
-              <div class="skill-name">iOS</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.1s">
-              <div class="skill-icon">
-                <!-- Android -->
-                <svg width="800px" height="800px" viewBox="-3 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    
-                  <title>Android-color</title>
-                  <desc>Created with Sketch.</desc>
-                  <defs>
-              
-              </defs>
-                  <g id="Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                      <g id="Color-" transform="translate(-304.000000, -560.000000)" fill="#95CF00">
-                          <path d="M330.727009,569.600905 C329.935377,569.600905 329.294532,568.977195 329.294532,568.206729 C329.294532,567.436264 329.935377,566.815376 330.727009,566.815376 C331.518641,566.815376 332.159486,567.436264 332.159486,568.206729 C332.159486,568.977195 331.518641,569.600905 330.727009,569.600905 L330.727009,569.600905 Z M319.272991,569.600905 C318.481359,569.600905 317.840514,568.977195 317.840514,568.206729 C317.840514,567.436264 318.481359,566.815376 319.272991,566.815376 C320.064623,566.815376 320.705468,567.436264 320.705468,568.206729 C320.705468,568.977195 320.064623,569.600905 319.272991,569.600905 L319.272991,569.600905 Z M331.573737,564.018558 L332.107291,563.233981 L332.640845,562.460694 L333.829743,560.722208 C333.97763,560.507719 333.916736,560.219853 333.696355,560.078742 C333.478873,559.934809 333.180199,559.994075 333.038111,560.208564 L331.222867,562.852982 L330.677713,563.648847 C328.952361,562.996915 327.029826,562.632849 325,562.632849 C322.973074,562.632849 321.047639,562.996915 319.322287,563.648847 L318.780033,562.852982 L318.243579,562.071228 L316.967688,560.208564 C316.819801,559.994075 316.524027,559.937631 316.303645,560.078742 C316.086164,560.219853 316.025269,560.507719 316.170257,560.722208 L317.359155,562.460694 L317.892709,563.233981 L318.429163,564.018558 C314.37821,565.855822 311.637945,569.335616 311.637945,573.317766 L338.362055,573.317766 C338.362055,569.335616 335.62179,565.855822 331.573737,564.018558 Z M311.843828,575.174785 L311.637945,575.174785 L311.637945,595.613286 C311.637945,597.236061 312.992129,598.556859 314.662386,598.556859 L316.842999,598.556859 C316.767606,598.802392 316.727009,599.059214 316.727009,599.330147 L316.727009,605.214471 C316.727009,606.75258 318.011599,608 319.591964,608 C321.172328,608 322.456918,606.75258 322.456918,605.214471 L322.456918,599.330147 C322.456918,599.059214 322.413422,598.802392 322.340928,598.556859 L327.659072,598.556859 C327.586578,598.802392 327.545982,599.059214 327.545982,599.330147 L327.545982,605.214471 C327.545982,606.75258 328.827672,608 330.408036,608 C331.991301,608 333.275891,606.75258 333.275891,605.214471 L333.275891,599.330147 C333.275891,599.059214 333.232394,598.802392 333.157001,598.556859 L335.340514,598.556859 C337.010771,598.556859 338.362055,597.236061 338.362055,595.613286 L338.362055,575.174785 L311.843828,575.174785 Z M306.864954,575.174785 C305.28169,575.174785 304,576.422205 304,577.960314 L304,589.884184 C304,591.422293 305.28169,592.669713 306.864954,592.669713 C308.445319,592.669713 309.727009,591.422293 309.727009,589.884184 L309.727009,577.960314 C309.727009,576.422205 308.445319,575.174785 306.864954,575.174785 Z M343.137945,575.174785 C341.554681,575.174785 340.272991,576.422205 340.272991,577.960314 L340.272991,589.884184 C340.272991,591.422293 341.554681,592.669713 343.137945,592.669713 C344.71831,592.669713 346,591.422293 346,589.884184 L346,577.960314 C346,576.422205 344.71831,575.174785 343.137945,575.174785 Z" id="Android">
-              
-              </path>
-                      </g>
-                  </g>
-              </svg>
-              </div>
-              <div class="skill-name">Android</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.15s">
-              <div class="skill-icon">
-                <!-- Firebase -->
-                <svg 
-                width="800px" 
-                height="800px" 
-                viewBox="0 0 32 32" 
-                xmlns="http://www.w3.org/2000/svg">
-                <title>file_type_firebase</title>
-                <path d="M5.8,24.6l.17-.237L13.99,9.149l.017-.161L10.472,2.348a.656.656,0,0,0-1.227.207Z" 
-                style="fill:#ffc24a"/>
-                <path d="M5.9,24.42l.128-.25L13.965,9.114,10.439,2.448a.6.6,0,0,0-1.133.206Z" 
-                style="fill:#ffa712"/>
-                <path d="M16.584,14.01l2.632-2.7L16.583,6.289a.678.678,0,0,0-1.195,0L13.981,8.971V9.2Z" 
-                style="fill:#f4bd62"/>
-                <path d="M16.537,13.9l2.559-2.62L16.537,6.4a.589.589,0,0,0-1.074-.047L14.049,9.082l-.042.139Z" 
-                style="fill:#ffa50e"/>
-                <polygon points="5.802 24.601 5.879 24.523 6.158 24.41 16.418 14.188 16.548 13.834 13.989 8.956 5.802 24.601" 
-                style="fill:#f6820c"/>
-                <path d="M16.912,29.756,26.2,24.577,23.546,8.246A.635.635,0,0,0,22.471,7.9L5.8,24.6l9.233,5.155a1.927,1.927,0,0,0,1.878,0" 
-                style="fill:#fde068"/>
-                <path d="M26.115,24.534,23.483,8.326a.557.557,0,0,0-.967-.353L5.9,24.569l9.131,5.1a1.912,1.912,0,0,0,1.863,0Z" 
-                style="fill:#fcca3f"/><path d="M16.912,29.6a1.927,1.927,0,0,1-1.878,0L5.876,24.522,5.8,24.6l9.233,5.155a1.927,1.927,0,0,0,1.878,0L26.2,24.577l-.023-.14Z" 
-                style="fill:#eeab37"/>
-                </svg>
-              </div>
-              <div class="skill-name">Firebase</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.2s">
-              <div class="skill-icon">
-                <!-- Git -->
-                <svg width="800px" height="800px" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M2.58536 17.4132C1.80488 16.6327 1.80488 15.3673 2.58536 14.5868L14.5868 2.58536C15.3673 1.80488 16.6327 1.80488 17.4132 2.58536L29.4146 14.5868C30.1951 15.3673 30.1951 16.6327 29.4146 17.4132L17.4132 29.4146C16.6327 30.1951 15.3673 30.1951 14.5868 29.4146L2.58536 17.4132Z" fill="#EE513B"/>
-                  <path d="M12.1489 5.06152L10.9336 6.27686L14.0725 9.41577C13.9455 9.68819 13.8746 9.99201 13.8746 10.3124C13.8746 11.222 14.4461 11.9981 15.2496 12.3012V19.9798C14.4461 20.2829 13.8746 21.059 13.8746 21.9686C13.8746 23.1422 14.826 24.0936 15.9996 24.0936C17.1732 24.0936 18.1246 23.1422 18.1246 21.9686C18.1246 21.144 17.6549 20.429 16.9684 20.0768V12.3117L19.9689 15.3122C19.8481 15.5791 19.7809 15.8754 19.7809 16.1874C19.7809 17.361 20.7323 18.3124 21.9059 18.3124C23.0795 18.3124 24.0309 17.361 24.0309 16.1874C24.0309 15.0138 23.0795 14.0624 21.9059 14.0624C21.6778 14.0624 21.4582 14.0983 21.2522 14.1648L18.0297 10.9423C18.0914 10.7433 18.1246 10.5317 18.1246 10.3124C18.1246 9.13878 17.1732 8.18738 15.9996 8.18738C15.7803 8.18738 15.5688 8.22061 15.3697 8.2823L12.1489 5.06152Z" fill="white"/>
-                  </svg>
-              </div>
-              <div class="skill-name">Git</div>
-            </div>
-          </div>
-          <!-- Row 3: 5 -->
-          <div class="skills-row">
-            <div class="skill-card reveal" style="transition-delay: 0.04s">
-              <div class="skill-icon">
-                <!-- MVVM architecture -->
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect
-                    x="6"
-                    y="6"
-                    width="14"
-                    height="10"
-                    rx="3"
-                    fill="#7C3AED"
-                  />
-                  <rect
-                    x="27"
-                    y="6"
-                    width="14"
-                    height="10"
-                    rx="3"
-                    fill="#7C3AED"
-                    opacity="0.7"
-                  />
-                  <rect
-                    x="17"
-                    y="32"
-                    width="14"
-                    height="10"
-                    rx="3"
-                    fill="#C026D3"
-                  />
-                  <line
-                    x1="13"
-                    y1="16"
-                    x2="24"
-                    y2="32"
-                    stroke="#7C3AED"
-                    stroke-width="2"
-                  />
-                  <line
-                    x1="34"
-                    y1="16"
-                    x2="24"
-                    y2="32"
-                    stroke="#7C3AED"
-                    stroke-width="2"
-                    opacity="0.7"
-                  />
-                  <circle cx="13" cy="16" r="2" fill="#7C3AED" />
-                  <circle cx="34" cy="16" r="2" fill="#7C3AED" />
-                  <circle cx="24" cy="32" r="2" fill="#C026D3" />
-                </svg>
-              </div>
-              <div class="skill-name">MVVM</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.08s">
-              <div class="skill-icon">
-                <!-- Provider -->
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <circle cx="24" cy="10" r="5" fill="#00BCD4" />
-                  <circle cx="10" cy="34" r="5" fill="#00BCD4" opacity="0.8" />
-                  <circle cx="38" cy="34" r="5" fill="#00BCD4" opacity="0.8" />
-                  <line
-                    x1="24"
-                    y1="15"
-                    x2="14"
-                    y2="29"
-                    stroke="#00BCD4"
-                    stroke-width="2.5"
-                  />
-                  <line
-                    x1="24"
-                    y1="15"
-                    x2="34"
-                    y2="29"
-                    stroke="#00BCD4"
-                    stroke-width="2.5"
-                  />
-                  <path
-                    d="M24 10 L14 29 L24 26 L34 29 Z"
-                    fill="#00BCD4"
-                    opacity="0.15"
-                  />
-                </svg>
-              </div>
-              <div class="skill-name">Provider</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.12s">
-              <div class="skill-icon">
-                <!-- SQLite DB -->
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <ellipse cx="24" cy="12" rx="14" ry="5" fill="#5C6BC0" />
-                  <rect
-                    x="10"
-                    y="12"
-                    width="28"
-                    height="18"
-                    fill="#5C6BC0"
-                    opacity="0.6"
-                  />
-                  <ellipse cx="24" cy="30" rx="14" ry="5" fill="#5C6BC0" />
-                  <rect
-                    x="10"
-                    y="30"
-                    width="28"
-                    height="6"
-                    fill="#5C6BC0"
-                    opacity="0.4"
-                  />
-                  <ellipse cx="24" cy="36" rx="14" ry="5" fill="#7986CB" />
-                  <line
-                    x1="17"
-                    y1="18"
-                    x2="31"
-                    y2="18"
-                    stroke="white"
-                    stroke-width="1.2"
-                    opacity="0.5"
-                  />
-                  <line
-                    x1="17"
-                    y1="22"
-                    x2="31"
-                    y2="22"
-                    stroke="white"
-                    stroke-width="1.2"
-                    opacity="0.5"
-                  />
-                  <line
-                    x1="17"
-                    y1="26"
-                    x2="31"
-                    y2="26"
-                    stroke="white"
-                    stroke-width="1.2"
-                    opacity="0.5"
-                  />
-                </svg>
-              </div>
-              <div class="skill-name">SQLite</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.16s">
-              <div class="skill-icon">
-                <!-- AI chip -->
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect
-                    x="14"
-                    y="14"
-                    width="20"
-                    height="20"
-                    rx="4"
-                    fill="#FF6584"
-                  />
-                  <rect
-                    x="18"
-                    y="18"
-                    width="12"
-                    height="12"
-                    rx="2"
-                    fill="white"
-                    opacity="0.3"
-                  />
-                  <line
-                    x1="10"
-                    y1="19"
-                    x2="14"
-                    y2="19"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="10"
-                    y1="24"
-                    x2="14"
-                    y2="24"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="10"
-                    y1="29"
-                    x2="14"
-                    y2="29"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="34"
-                    y1="19"
-                    x2="38"
-                    y2="19"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="34"
-                    y1="24"
-                    x2="38"
-                    y2="24"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="34"
-                    y1="29"
-                    x2="38"
-                    y2="29"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="19"
-                    y1="10"
-                    x2="19"
-                    y2="14"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="24"
-                    y1="10"
-                    x2="24"
-                    y2="14"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="29"
-                    y1="10"
-                    x2="29"
-                    y2="14"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="19"
-                    y1="34"
-                    x2="19"
-                    y2="38"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="24"
-                    y1="34"
-                    x2="24"
-                    y2="38"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                  <line
-                    x1="29"
-                    y1="34"
-                    x2="29"
-                    y2="38"
-                    stroke="#FF6584"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </div>
-              <div class="skill-name">AI Integration</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.2s">
-              <div class="skill-icon">
-                <!-- Figma -->
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect
-                    x="13"
-                    y="6"
-                    width="11"
-                    height="11"
-                    rx="5.5"
-                    fill="#F24E1E"
-                  />
-                  <rect
-                    x="24"
-                    y="6"
-                    width="11"
-                    height="11"
-                    rx="5.5"
-                    fill="#FF7262"
-                  />
-                  <rect
-                    x="13"
-                    y="17"
-                    width="11"
-                    height="11"
-                    rx="5.5"
-                    fill="#A259FF"
-                  />
-                  <rect
-                    x="13"
-                    y="28"
-                    width="11"
-                    height="11"
-                    rx="5.5"
-                    fill="#0ACF83"
-                  />
-                  <circle cx="29.5" cy="22.5" r="5.5" fill="#1ABCFE" />
-                </svg>
-              </div>
-              <div class="skill-name">Figma</div>
-            </div>
-          </div>
-          <!-- Row 4: 3 (bottom of triangle) -->
-          <div class="skills-row">
-            <div class="skill-card reveal" style="transition-delay: 0.06s">
-              <div class="skill-icon">
-                <!-- App Store -->
-                <svg width="800px" height="800px" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="16" cy="16" r="14" fill="url(#paint0_linear_87_8317)"/>
-                  <path d="M18.4468 8.65403C18.7494 8.12586 18.5685 7.45126 18.0428 7.14727C17.5171 6.84328 16.8456 7.02502 16.543 7.55318L16.0153 8.47442L15.4875 7.55318C15.1849 7.02502 14.5134 6.84328 13.9877 7.14727C13.462 7.45126 13.2811 8.12586 13.5837 8.65403L14.748 10.6864L11.0652 17.1149H8.09831C7.49173 17.1149 7 17.6089 7 18.2183C7 18.8277 7.49173 19.3217 8.09831 19.3217H18.4324C18.523 19.0825 18.6184 18.6721 18.5169 18.2949C18.3644 17.7279 17.8 17.1149 16.8542 17.1149H13.5997L18.4468 8.65403Z" fill="white"/>
-                  <path d="M11.6364 20.5419C11.449 20.3328 11.0292 19.9987 10.661 19.8888C10.0997 19.7211 9.67413 19.8263 9.45942 19.9179L8.64132 21.346C8.33874 21.8741 8.51963 22.5487 9.04535 22.8527C9.57107 23.1567 10.2425 22.975 10.5451 22.4468L11.6364 20.5419Z" fill="white"/>
-                  <path d="M22.2295 19.3217H23.9017C24.5083 19.3217 25 18.8277 25 18.2183C25 17.6089 24.5083 17.1149 23.9017 17.1149H20.9653L17.6575 11.3411C17.4118 11.5757 16.9407 12.175 16.8695 12.8545C16.778 13.728 16.9152 14.4636 17.3271 15.1839C18.7118 17.6056 20.0987 20.0262 21.4854 22.4468C21.788 22.975 22.4594 23.1567 22.9852 22.8527C23.5109 22.5487 23.6918 21.8741 23.3892 21.346L22.2295 19.3217Z" fill="white"/>
-                  <defs>
-                  <linearGradient id="paint0_linear_87_8317" x1="16" y1="2" x2="16" y2="30" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#2AC9FA"/>
-                  <stop offset="1" stop-color="#1F65EB"/>
-                  </linearGradient>
-                  </defs>
-                  </svg>
-              </div>
-              <div class="skill-name">App Store</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.1s">
-              <div class="skill-icon">
-                <!-- Play Store -->
-                <svg height="800px" width="800px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
-                viewBox="0 0 511.999 511.999" xml:space="preserve">
-             <g>
-               <path style="fill:#32BBFF;" d="M382.369,175.623C322.891,142.356,227.427,88.937,79.355,6.028
-                 C69.372-0.565,57.886-1.429,47.962,1.93l254.05,254.05L382.369,175.623z"/>
-               <path style="fill:#32BBFF;" d="M47.962,1.93c-1.86,0.63-3.67,1.39-5.401,2.308C31.602,10.166,23.549,21.573,23.549,36v439.96
-                 c0,14.427,8.052,25.834,19.012,31.761c1.728,0.917,3.537,1.68,5.395,2.314L302.012,255.98L47.962,1.93z"/>
-               <path style="fill:#32BBFF;" d="M302.012,255.98L47.956,510.035c9.927,3.384,21.413,2.586,31.399-4.103
-                 c143.598-80.41,237.986-133.196,298.152-166.746c1.675-0.941,3.316-1.861,4.938-2.772L302.012,255.98z"/>
-             </g>
-             <path style="fill:#2C9FD9;" d="M23.549,255.98v219.98c0,14.427,8.052,25.834,19.012,31.761c1.728,0.917,3.537,1.68,5.395,2.314
-               L302.012,255.98H23.549z"/>
-             <path style="fill:#29CC5E;" d="M79.355,6.028C67.5-1.8,53.52-1.577,42.561,4.239l255.595,255.596l84.212-84.212
-               C322.891,142.356,227.427,88.937,79.355,6.028z"/>
-             <path style="fill:#D93F21;" d="M298.158,252.126L42.561,507.721c10.96,5.815,24.939,6.151,36.794-1.789
-               c143.598-80.41,237.986-133.196,298.152-166.746c1.675-0.941,3.316-1.861,4.938-2.772L298.158,252.126z"/>
-             <path style="fill:#FFD500;" d="M488.45,255.98c0-12.19-6.151-24.492-18.342-31.314c0,0-22.799-12.721-92.682-51.809l-83.123,83.123
-               l83.204,83.205c69.116-38.807,92.6-51.892,92.6-51.892C482.299,280.472,488.45,268.17,488.45,255.98z"/>
-             <path style="fill:#FFAA00;" d="M470.108,287.294c12.191-6.822,18.342-19.124,18.342-31.314H294.303l83.204,83.205
-               C446.624,300.379,470.108,287.294,470.108,287.294z"/>
-             </svg>
-              </div>
-              <div class="skill-name">Play Store</div>
-            </div>
-            <div class="skill-card reveal" style="transition-delay: 0.14s">
-              <div class="skill-icon">
-                <!-- Python -->
-                <svg width="800px" height="800px" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M13.0164 2C10.8193 2 9.03825 3.72453 9.03825 5.85185V8.51852H15.9235V9.25926H5.97814C3.78107 9.25926 2 10.9838 2 13.1111L2 18.8889C2 21.0162 3.78107 22.7407 5.97814 22.7407H8.27322V19.4815C8.27322 17.3542 10.0543 15.6296 12.2514 15.6296H19.5956C21.4547 15.6296 22.9617 14.1704 22.9617 12.3704V5.85185C22.9617 3.72453 21.1807 2 18.9836 2H13.0164ZM12.0984 6.74074C12.8589 6.74074 13.4754 6.14378 13.4754 5.40741C13.4754 4.67103 12.8589 4.07407 12.0984 4.07407C11.3378 4.07407 10.7213 4.67103 10.7213 5.40741C10.7213 6.14378 11.3378 6.74074 12.0984 6.74074Z" fill="url(#paint0_linear_87_8204)"/>
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18.9834 30C21.1805 30 22.9616 28.2755 22.9616 26.1482V23.4815L16.0763 23.4815L16.0763 22.7408L26.0217 22.7408C28.2188 22.7408 29.9998 21.0162 29.9998 18.8889V13.1111C29.9998 10.9838 28.2188 9.25928 26.0217 9.25928L23.7266 9.25928V12.5185C23.7266 14.6459 21.9455 16.3704 19.7485 16.3704L12.4042 16.3704C10.5451 16.3704 9.03809 17.8296 9.03809 19.6296L9.03809 26.1482C9.03809 28.2755 10.8192 30 13.0162 30H18.9834ZM19.9015 25.2593C19.1409 25.2593 18.5244 25.8562 18.5244 26.5926C18.5244 27.329 19.1409 27.9259 19.9015 27.9259C20.662 27.9259 21.2785 27.329 21.2785 26.5926C21.2785 25.8562 20.662 25.2593 19.9015 25.2593Z" fill="url(#paint1_linear_87_8204)"/>
-                  <defs>
-                  <linearGradient id="paint0_linear_87_8204" x1="12.4809" y1="2" x2="12.4809" y2="22.7407" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#327EBD"/>
-                  <stop offset="1" stop-color="#1565A7"/>
-                  </linearGradient>
-                  <linearGradient id="paint1_linear_87_8204" x1="19.519" y1="9.25928" x2="19.519" y2="30" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#FFDA4B"/>
-                  <stop offset="1" stop-color="#F9C600"/>
-                  </linearGradient>
-                  </defs>
-                  </svg>
-              </div>
-              <div class="skill-name">Python</div>
-            </div>
+    <!-- STACK -->
+    <section id="stack" class="section">
+      <div class="container stack-grid">
+        <div>
+          <p class="eyebrow mono reveal">03 — Stack</p>
+          <h2 class="h2 reveal">My toolkit, <em>in orbit.</em></h2>
+          <p class="lead reveal">Drag the sphere. These are the tools I use to take an app from a Figma frame to a store release.</p>
+          <div class="stack-list reveal">
+            <div><span class="mono">languages</span>Dart · SQL</div>
+            <div><span class="mono">architecture</span>Flutter · MVVM · Clean Architecture · Provider</div>
+            <div><span class="mono">data</span>REST APIs · JWT Auth · Firebase (Auth, Firestore, Push) · SQFlite</div>
+            <div><span class="mono">features</span>Payments · OCR · AI integrations · QR · PDF</div>
+            <div><span class="mono">quality</span>Widget testing · Git · CI/CD</div>
+            <div><span class="mono">ship</span>Figma · FlutterFlow · Play Store · App Store</div>
           </div>
         </div>
+        <div class="sphere-wrap reveal"><div class="tag-sphere" id="tagSphere"></div></div>
       </div>
     </section>
 
-        <!-- Experience -->
-        <section id="experience">
-          <div class="container">
-            <div class="experience-grid">
-              <div class="reveal-left">
-                <div class="section-label" style="justify-content: center">
-                  My Experience
-                </div>        
-                <h2 class="section-title" style="text-align: center">  Flutter Developer</h2>
-                  <h3 class="section-title" >Gegosoft Technologies, Madurai<br />Jan 2025 – Present</h3>
-                  <p class="about-text" >
-                  <!-- Flutter Developer
-                  Gegosoft Technologies, Madurai
-                  Jan 2025 – Present -->
-                  <ul style="list-style-type: none;">
-                    <li>
-                      Built and maintained cross-platform mobile apps using Flutter and Dart, following MVVM architecture.
-                    </li>
-                    <li>
-                      Integrated Firebase Authentication, Firestore, and REST APIs for secure and dynamic data handling.
-                    </li>
-                    <li>
-                      Enhanced UI/UX designs using Figma and FlutterFlow, improving customer experience.
-                    </li>
-                    <li>
-                      Applied version control with Git and followed collaborative development workflows.
-                    </li>
-                  </ul>
-                  
-                </p>
-              
-                <div class="about-pills">
-                  <div class="pill">Flutter & Dart</div>
-                  <div class="pill">iOS & Android</div>
-                  <div class="pill">REST APIs</div>
-                  <div class="pill">MVVM</div>
-                  <div class="pill">Push Notification</div>
-                  <div class="pill">AI Integrations</div>
-                  <div class="pill">Local Storage</div>
-                  <div class="pill">Provider</div>
-                  <div class="pill">Firebase</div>
-                  <div class="pill">UI/UX</div>
-                </div>
-              </div>
-             
-            </div>
-          </div>
-        </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
+    <!-- JOURNEY -->
+    <section id="journey" class="section">
       <div class="container">
-        <div class="projects-intro reveal">
-          <div class="section-label" style="justify-content: center">
-            My Work
-          </div>
-          <h2 class="section-title" style="text-align: center">
-            Featured Projects
-          </h2>
-          <p style="color: var(--mid); font-size: 0.93rem; line-height: 1.8">
-            Real apps built with Flutter, shipped to production.
-          </p>
+        <p class="eyebrow mono reveal">04 — Journey</p>
+        <div class="journey-head">
+          <h2 class="h2 reveal">Two years of shipping. <em>Next stop: your team.</em></h2>
+          <p class="lead small reveal">Click a bar on the timeline to see the details.</p>
         </div>
-        <div class="projects-grid">
-          <!-- EMR -->
-          <div class="project-card reveal">
-            <div class="project-preview emr-bg">
-              <div class="proj-phone">
-                <div class="proj-screen emr-bg">
-                  <div class="proj-statusbar">
-                    <div class="proj-dot" style="background: #93c5fd"></div>
-                    <div class="proj-dot" style="background: #60a5fa"></div>
-                    <div class="proj-dot" style="background: #3b82f6"></div>
-                  </div>
-                  <div class="proj-body">
-                    <div
-                      class="proj-nav emr-nav"
-                      style="
-                        border-radius: 8px;
-                        margin-bottom: 8px;
-                        height: 28px;
-                        display: flex;
-                        align-items: center;
-                        padding: 0 8px;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 12px;
-                          height: 12px;
-                          border-radius: 50%;
-                          background: rgba(255, 255, 255, 0.6);
-                        "
-                      ></div>
-                      <div
-                        style="
-                          margin-left: 6px;
-                          height: 6px;
-                          width: 50px;
-                          background: rgba(255, 255, 255, 0.4);
-                          border-radius: 3px;
-                        "
-                      ></div>
-                    </div>
-                    <div
-                      class="proj-card-item emr-card"
-                      style="
-                        border-radius: 8px;
-                        padding: 6px 8px;
-                        display: flex;
-                        align-items: center;
-                        gap: 6px;
-                        margin-bottom: 5px;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 20px;
-                          height: 20px;
-                          border-radius: 50%;
-                          background: #bfdbfe;
-                          flex-shrink: 0;
-                        "
-                      ></div>
-                      <div>
-                        <div
-                          style="
-                            width: 50px;
-                            height: 5px;
-                            background: #1e40af;
-                            border-radius: 2px;
-                            margin-bottom: 3px;
-                          "
-                        ></div>
-                        <div
-                          style="
-                            width: 35px;
-                            height: 4px;
-                            background: #dbeafe;
-                            border-radius: 2px;
-                          "
-                        ></div>
-                      </div>
-                      <div
-                        style="
-                          margin-left: auto;
-                          width: 16px;
-                          height: 16px;
-                          background: #dbeafe;
-                          border-radius: 4px;
-                        "
-                      ></div>
-                    </div>
-                    <div
-                      class="proj-card-item emr-card2"
-                      style="
-                        border-radius: 8px;
-                        padding: 6px 8px;
-                        display: flex;
-                        align-items: center;
-                        gap: 6px;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 20px;
-                          height: 20px;
-                          border-radius: 50%;
-                          background: #93c5fd;
-                          flex-shrink: 0;
-                        "
-                      ></div>
-                      <div>
-                        <div
-                          style="
-                            width: 45px;
-                            height: 5px;
-                            background: #1e40af;
-                            border-radius: 2px;
-                            margin-bottom: 3px;
-                          "
-                        ></div>
-                        <div
-                          style="
-                            width: 60px;
-                            height: 4px;
-                            background: #bfdbfe;
-                            border-radius: 2px;
-                          "
-                        ></div>
-                      </div>
-                    </div>
-                    <div class="proj-row">
-                      <div
-                        class="proj-col emr-card"
-                        style="
-                          border-radius: 8px;
-                          display: flex;
-                          flex-direction: column;
-                          align-items: center;
-                          justify-content: center;
-                          gap: 3px;
-                        "
-                      >
-                        <div style="font-size: 14px">💊</div>
-                        <div
-                          style="
-                            height: 4px;
-                            width: 24px;
-                            background: #1e40af;
-                            border-radius: 2px;
-                          "
-                        ></div>
-                      </div>
-                      <div
-                        class="proj-col emr-card2"
-                        style="
-                          border-radius: 8px;
-                          display: flex;
-                          flex-direction: column;
-                          align-items: center;
-                          justify-content: center;
-                          gap: 3px;
-                        "
-                      >
-                        <div style="font-size: 14px">🩺</div>
-                        <div
-                          style="
-                            height: 4px;
-                            width: 24px;
-                            background: #3b82f6;
-                            border-radius: 2px;
-                          "
-                        ></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-tag">Healthcare</div>
-              <h3>EMR — Electronic Medical Records</h3>
-              <p>
-                A comprehensive healthcare management application for doctors
-                and patients, enabling doctors to manage patient medical
-                records, medical history, prescriptions, notes, documents,
-                tasks, predefined workflows, AI chat assistance, and secure
-                health data management.
-              </p>
-              <div class="project-techs">
-                <span class="tech-tag">Flutter</span>
-                <span class="tech-tag">JWT</span>
-                <span class="tech-tag">REST API</span>
-                <span class="tech-tag">MVVM</span>
-                <span class="tech-tag">Provider</span>
-                <span class="tech-tag">AI Chat assistants</span>
-                <span class="tech-tag">AI Integrations</span>
-                <span class="tech-tag">CRUD</span>
-                <span class="tech-tag">QR Login</span>
-                <span class="tech-tag">OCR(Text Extraction)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sneaker -->
-          <div class="project-card reveal" style="transition-delay: 0.1s">
-            <div class="project-preview snk-bg">
-              <div class="proj-phone">
-                <div class="proj-screen snk-bg">
-                  <div class="proj-statusbar">
-                    <div class="proj-dot" style="background: #fb923c"></div>
-                    <div class="proj-dot" style="background: #f97316"></div>
-                  </div>
-                  <div class="proj-body">
-                    <div
-                      class="proj-nav snk-nav"
-                      style="
-                        border-radius: 8px;
-                        margin-bottom: 8px;
-                        height: 28px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: space-between;
-                        padding: 0 8px;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 14px;
-                          height: 14px;
-                          border-radius: 50%;
-                          background: rgba(255, 255, 255, 0.5);
-                        "
-                      ></div>
-                      <div
-                        style="
-                          height: 6px;
-                          width: 40px;
-                          background: rgba(255, 255, 255, 0.4);
-                          border-radius: 3px;
-                        "
-                      ></div>
-                      <div
-                        style="
-                          width: 14px;
-                          height: 14px;
-                          background: rgba(255, 255, 255, 0.3);
-                          border-radius: 4px;
-                        "
-                      ></div>
-                    </div>
-                    <div
-                      style="
-                        height: 70px;
-                        border-radius: 10px;
-                        background: #fff;
-                        margin-bottom: 6px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        overflow: hidden;
-                      "
-                    >
-                      <div style="font-size: 28px; transform: rotate(-20deg)">
-                        👟
-                      </div>
-                    </div>
-                    <div style="display: flex; gap: 4px; margin-bottom: 5px">
-                      <div
-                        style="
-                          flex: 1;
-                          height: 30px;
-                          border-radius: 6px;
-                          background: #fff;
-                          display: flex;
-                          align-items: center;
-                          justify-content: center;
-                          font-size: 9px;
-                          color: #ea580c;
-                          font-weight: 600;
-                        "
-                      >
-                        Nike
-                      </div>
-                      <div
-                        style="
-                          flex: 1;
-                          height: 30px;
-                          border-radius: 6px;
-                          background: #ffedd5;
-                          display: flex;
-                          align-items: center;
-                          justify-content: center;
-                          font-size: 9px;
-                          color: #ea580c;
-                        "
-                      >
-                        Adidas
-                      </div>
-                      <div
-                        style="
-                          flex: 1;
-                          height: 30px;
-                          border-radius: 6px;
-                          background: #ffedd5;
-                          display: flex;
-                          align-items: center;
-                          justify-content: center;
-                          font-size: 9px;
-                          color: #ea580c;
-                        "
-                      >
-                        Jordan
-                      </div>
-                    </div>
-                    <div
-                      style="
-                        height: 38px;
-                        border-radius: 8px;
-                        background: linear-gradient(135deg, #ea580c, #f97316);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                      "
-                    >
-                      <div
-                        style="
-                          height: 5px;
-                          width: 50px;
-                          background: rgba(255, 255, 255, 0.6);
-                          border-radius: 2px;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-tag">E-Commerce</div>
-              <h3>Sneaker Shop App</h3>
-              <p>
-                A stylish sneaker marketplace UI featuring user sign-in and
-                sign-up screens, product catalog browsing, cart, and checkout
-                flow. Designed with smooth animations and interactive product
-                previews. (UI prototype)
-              </p>
-              <div class="project-techs">
-                <span class="tech-tag">Flutter</span>
-                <span class="tech-tag">Provider</span>
-                <span class="tech-tag">Firebase</span>
-                <span class="tech-tag">Figma</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Chat -->
-          <div class="project-card reveal" style="transition-delay: 0.2s">
-            <div class="project-preview chat-bg">
-              <div class="proj-phone">
-                <div class="proj-screen chat-bg">
-                  <div class="proj-statusbar">
-                    <div class="proj-dot" style="background: #4ade80"></div>
-                    <div class="proj-dot" style="background: #22c55e"></div>
-                  </div>
-                  <div class="proj-body">
-                    <div
-                      class="proj-nav chat-nav"
-                      style="
-                        border-radius: 8px;
-                        margin-bottom: 8px;
-                        height: 28px;
-                        display: flex;
-                        align-items: center;
-                        gap: 6px;
-                        padding: 0 8px;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 14px;
-                          height: 14px;
-                          border-radius: 50%;
-                          background: rgba(255, 255, 255, 0.5);
-                        "
-                      ></div>
-                      <div
-                        style="
-                          height: 5px;
-                          width: 40px;
-                          background: rgba(255, 255, 255, 0.4);
-                          border-radius: 2px;
-                        "
-                      ></div>
-                    </div>
-                    <div
-                      style="
-                        display: flex;
-                        justify-content: flex-end;
-                        margin-bottom: 5px;
-                      "
-                    >
-                      <div
-                        style="
-                          background: #16a34a;
-                          padding: 6px 10px;
-                          border-radius: 14px 14px 2px 14px;
-                          max-width: 75%;
-                        "
-                      >
-                        <div
-                          style="
-                            height: 4px;
-                            width: 50px;
-                            background: rgba(255, 255, 255, 0.6);
-                            border-radius: 2px;
-                            margin-bottom: 2px;
-                          "
-                        ></div>
-                        <div
-                          style="
-                            height: 4px;
-                            width: 35px;
-                            background: rgba(255, 255, 255, 0.4);
-                            border-radius: 2px;
-                          "
-                        ></div>
-                      </div>
-                    </div>
-                    <div
-                      style="
-                        display: flex;
-                        justify-content: flex-start;
-                        margin-bottom: 5px;
-                      "
-                    >
-                      <div
-                        style="
-                          background: #fff;
-                          padding: 6px 10px;
-                          border-radius: 14px 14px 14px 2px;
-                          max-width: 75%;
-                        "
-                      >
-                        <div
-                          style="
-                            height: 4px;
-                            width: 55px;
-                            background: #d1fae5;
-                            border-radius: 2px;
-                            margin-bottom: 2px;
-                          "
-                        ></div>
-                        <div
-                          style="
-                            height: 4px;
-                            width: 40px;
-                            background: #d1fae5;
-                            border-radius: 2px;
-                          "
-                        ></div>
-                      </div>
-                    </div>
-                    <div
-                      style="
-                        display: flex;
-                        justify-content: flex-end;
-                        margin-bottom: 5px;
-                      "
-                    >
-                      <div
-                        style="
-                          background: #16a34a;
-                          padding: 6px 10px;
-                          border-radius: 14px 14px 2px 14px;
-                        "
-                      >
-                        <div
-                          style="
-                            height: 4px;
-                            width: 30px;
-                            background: rgba(255, 255, 255, 0.6);
-                            border-radius: 2px;
-                          "
-                        ></div>
-                      </div>
-                    </div>
-                    <div
-                      style="
-                        position: absolute;
-                        bottom: 14px;
-                        left: 8px;
-                        right: 8px;
-                        height: 26px;
-                        background: #fff;
-                        border-radius: 14px;
-                        display: flex;
-                        align-items: center;
-                        padding: 0 10px;
-                        gap: 6px;
-                      "
-                    >
-                      <div
-                        style="
-                          flex: 1;
-                          height: 4px;
-                          background: #dcfce7;
-                          border-radius: 2px;
-                        "
-                      ></div>
-                      <div
-                        style="
-                          width: 16px;
-                          height: 16px;
-                          border-radius: 50%;
-                          background: #16a34a;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-tag">Communication</div>
-              <h3>Messenger App</h3>
-              <p>
-                A chat application where users can add contacts and start
-                conversations. Messages trigger an API-based bot response and
-                are displayed in a standard chat interface with persistent
-                scrolling and a clean UI.
-              </p>
-              <div class="project-techs">
-                <span class="tech-tag">Flutter</span>
-                <span class="tech-tag">Sqflite</span>
-                <span class="tech-tag">Push Notifications</span>
-              </div>
-            </div>
-          </div>
+        <div class="gantt reveal" id="gantt">
+          <div class="gantt-grid" id="ganttGrid"></div>
+          <div class="gantt-bars" id="ganttBars"></div>
         </div>
-      </div>
-    </section>
-
-      <!-- Education -->
-      <section id="education">
-        <div class="container">
-          <div class="education-grid">
-            <div class="reveal-left">
-              <div class="section-label" style="justify-content: center">
-                My Eduction
-              </div>        
-              <h2 class="section-title" style="text-align: left">  BTech, Information Technology</h2>
-                <h3 class="section-title" >SNS College of Technology, Coimbatore<br />2020 - 2024</h3>
-                <h3 class="section-title" >Grade: 8.70 CGPA</h3>
-                <p class="about-text" >
-              
-                <p>
-                  Earned a Bachelor of Technology in Information Technology with 8.70 CGPA, applying core technical knowledge and problem-solving skills to real-world computing challenges.
-                </p>
-                
-              </p>
-
-            </div>
-           
-          </div>
-        </div>
-      </section>
-
-    <!-- RESUME -->
-    <section id="resume">
-      <div class="container">
-        <div class="section-label">Resume</div>
-        <h2
-          class="section-title reveal"
-          style="
-            font-family: &quot;Outfit&quot;, sans-serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 0.5rem;
-            color: #fff;
-          "
-        >
-          Download My<br />Resume
-        </h2>
-        <p
-          class="reveal"
-          style="
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.93rem;
-            max-width: 500px;
-            margin: 0 auto;
-          "
-        >
-          Everything you need to know — experience, projects, and skills in one
-          crafted document.
-        </p>
-        <div class="resume-card reveal">
-          <span class="resume-icon">📄</span>
-          <h3
-            style="
-              font-family: &quot;Outfit&quot;, sans-serif;
-              font-size: 1.4rem;
-              font-weight: 800;
-              color: #fff;
-              margin-bottom: 0.8rem;
-            "
-          >
-            Flutter Developer Resume
-          </h3>
-          <p class="resume-desc">
-            Includes professional experience, technical skills, project
-            portfolio, education, and contact information.
-          </p>
-          
-          <a href="https://drive.google.com/uc?export=download&id=1roZyLskeg8jK04RfWJFWeKAtSIHpZ1EC" 
-   class="btn-download" 
-   id="resumeBtn">
-   ⬇️ Download Resume PDF
-</a>
-          <div class="resume-highlights">
-            <div class="rh">
-              <div class="rh-val">Flutter</div>
-              <div class="rh-label">Primary Stack</div>
-            </div>
-            <div class="rh">
-              <div class="rh-val">iOS + Android</div>
-              <div class="rh-label">Platforms</div>
-            </div>
-            <!-- <div class="rh"><div class="rh-val">3 Apps</div><div class="rh-label">Projects Built</div></div> -->
-          </div>
-        </div>
+        <div class="journey-detail" id="journeyDetail"></div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="reveal-left">
-            <div class="section-label">Contact</div>
-            <h2 class="section-title">
-              Let's build something<br />amazing together
-            </h2>
-            <p style="padding-bottom: 26px">
-              Have a project in mind? Looking for a Flutter developer? I'd love
-              to hear about it. Let's create something incredible.
-            </p>
-           
-            <div class="contact-detail">
-              <div class="cd-icon">📧</div>
-              <div>
-                <div class="cd-text">mithunmsk22@gmail.com</div>
-                <div class="cd-label">Email</div>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <div class="cd-icon">📍</div>
-              <div>
-                <div class="cd-text">Available Worldwide</div>
-                <div class="cd-label">Location</div>
-              </div>
-            </div>
-            <!-- <div class="contact-detail">
-          <div class="cd-icon">⏱️</div>
-          <div><div class="cd-text">Mon–Fri, 9am–6pm IST</div><div class="cd-label">Working Hours</div></div>
-        </div> -->
-            <div class="social-links">
-              <a
-  href="https://www.linkedin.com/in/mithunsiva"
-  target="_blank"
-  class="social-btn"
-  title="LinkedIn"
->in</a>
-<a
-href="https://github.com/mithun205"
-target="_blank"
-class="social-btn"
-title="GitHub"
->
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                  />
-                </svg>
-              </a>
-            </div>
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow mono reveal">05 — Contact</p>
+          <h2 class="h2 big reveal">Have an app <em>in mind?</em></h2>
+          <p class="lead reveal">Pick a reason in the chat and I'll take it from there. Or skip the chat and email me.</p>
+          <a class="mail reveal" href="mailto:mithunmsk22@gmail.com" data-magnetic>mithunmsk22@gmail.com ↗</a>
+        </div>
+        <div class="chat reveal" id="chat">
+          <div class="chat-head">
+            <img src="assets/me/mithun.jpeg" alt="" />
+            <div><b>Mithun</b><span class="mono"><i class="pulse"></i> usually replies within a day</span></div>
+            <button class="chip mono" id="chatRestart">restart</button>
           </div>
-          <div class="reveal-right">
-            
-
-            <form id="form">
-              <div class="contact-form">
-                <div id="contactFormWrap">
-                  <div class="form-row">
-                    <div class="form-group">
-                      <label>First Name</label>
-                      <input type="text" name="first_name" placeholder="John" required />
-                    </div>
-                    <div class="form-group">
-                      <label>Last Name</label>
-                      <input type="text" name="last_name" placeholder="Doe" required />
-                    </div>
-                  </div>
-            
-                  <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" name="email" placeholder="john@example.com" required />
-                  </div>
-            
-                  <div class="form-group">
-                    <label>Subject</label>
-                    <input type="text" name="subject" placeholder="Flutter App Development" required />
-                  </div>
-            
-                  <div class="form-group">
-                    <label>Message</label>
-                    <textarea name="message" placeholder="Tell me about your project..." required></textarea>
-                  </div>
-            
-                  <div id="formError" style="color: #dc2626; font-size: 0.82rem; margin-bottom: 0.8rem; display: none;"></div>
-            
-                  <button type="submit" class="btn-send" id="sendBtn">
-                    <span id="sendText">Send Message</span>
-                    <span id="sendIcon">✉️</span>
-                  </button>
-                </div>
-                
-                <!-- Add success message div -->
-                <div class="success-msg" id="successMsg" style="display: none;">
-                  <span class="checkmark">✅</span>
-                  <h4 style="font-family: &quot;Outfit&quot;, sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">
-                    Message Sent!
-                  </h4>
-                  <p style="font-size: 0.88rem; color: #0f6e56">
-                    Thanks for reaching out. I'll get back to you within 24 hours.
-                  </p>
-                </div>
-              </div>
-            </form>
-          </div>
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <div class="chat-foot" id="chatFoot"></div>
         </div>
       </div>
     </section>
+  </main>
 
-    <footer>
-      <p>© 2026 Mithun. <span>Flutter Developer Portfolio</span></p>
-    </footer>
+  <footer>
+    <div class="container foot-grid">
+      <div>
+        <a href="#hero" class="logo mono">&lt;mithun<span>/</span>dev&gt;</a>
+        <p>Flutter developer building calm, fast mobile apps.</p>
+      </div>
+      <div><h4 class="mono">Navigate</h4><a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a></div>
+      <div><h4 class="mono">Elsewhere</h4><a href="https://github.com/mithun205" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mithunsiva" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mithunmsk22@gmail.com">Email</a></div>
+      <div><h4 class="mono">Shortcut</h4><button class="kbd mono" id="cmdBtn2"><kbd>Ctrl</kbd><kbd>K</kbd></button></div>
+    </div>
+    <p class="mono copy">© 2026 Mithun · Built by hand</p>
+  </footer>
 
-    <script src="index.js"></script>
-  </body>
+  <!-- COMMAND PALETTE -->
+  <div class="cmd" id="cmd" hidden>
+    <div class="cmd-box" role="dialog" aria-label="Command palette">
+      <input id="cmdInput" class="mono" placeholder="Type a command or search…" autocomplete="off" />
+      <ul id="cmdList"></ul>
+      <p class="mono cmd-hint">↑↓ to move · ↵ to select · esc to close</p>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="gl.js"></script>
+</body>
 </html>
