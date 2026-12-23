@@ -130,9 +130,25 @@
     `<button role="tab" class="lab-tab" data-i="${i}" style="--c:${p.color}"><span class="mono">${p.index}</span>${esc(p.name)}<i class="bar"></i></button>`).join("");
 
   const srcOf = (s) => (dark && s.dark ? s.dark : s.image);
+  const warmed = new Set();
+  let labNear = false;
+  function warm(url) {
+    if (!url || warmed.has(url)) return;
+    warmed.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+  }
   function preload(i) {
     const s = P[cur].screens[i % P[cur].screens.length];
-    if (s?.image) { new Image().src = srcOf(s); }
+    if (s?.image) warm(srcOf(s));
+  }
+  // Fetch every screen of a project (current theme first), plus the first screen of its neighbours.
+  function warmProject(i) {
+    const p = P[(i + P.length) % P.length];
+    p.screens.forEach((s) => warm(srcOf(s)));
+    p.screens.forEach((s) => { warm(s.image); warm(s.dark); });
+    [i - 1, i + 1].forEach((j) => warm(P[(j + P.length) % P.length].screens[0]?.image));
   }
   function restartProgress() {
     const bar = document.createElement("i");
@@ -192,6 +208,7 @@
     playBtn.hidden = !p.demoVideo;
     scr = 0;
     renderScreen(dir);
+    if (labNear) warmProject(cur);
     dispatchEvent(new CustomEvent("theme", { detail: { c1: p.color, c2: p.color2 } }));
   }
 
@@ -254,6 +271,11 @@
     });
   }
   new IntersectionObserver(([en]) => { inView = en.isIntersecting; syncPause(); }, { threshold: 0.3 }).observe(stage);
+  // Start downloading screenshots shortly before the App Lab scrolls into view.
+  const warmIO = new IntersectionObserver(([en]) => {
+    if (en.isIntersecting) { labNear = true; warmProject(cur); warmIO.disconnect(); }
+  }, { rootMargin: "800px 0px" });
+  warmIO.observe(stage);
 
   playBtn.addEventListener("click", () => {
     const src = P[cur].demoVideo; if (!src) return;
